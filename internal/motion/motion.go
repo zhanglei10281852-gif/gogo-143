@@ -69,7 +69,7 @@ func FromSpeed(distance, speed, accel float64) (Profile, error) {
 	}
 	// Ramping up to speed and back down again covers speed squared over accel:
 	// each ramp covers half of that.
-	ramp := speed * speed / (2 * accel)
+	ramp := speed * speed / accel
 	if ramp >= distance {
 		peak := math.Sqrt(distance * accel)
 		rampTime := peak / accel
