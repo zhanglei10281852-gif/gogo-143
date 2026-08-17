@@ -68,8 +68,9 @@ func FromSpeed(distance, speed, accel float64) (Profile, error) {
 		return Profile{}, fmt.Errorf("a hoist with a ramp rate of %.3f m/s2 never starts", accel)
 	}
 	// Ramping up to speed and back down again covers speed squared over accel:
-	// each ramp covers half of that.
-	ramp := speed * speed / (2 * accel)
+	// each ramp covers half of that. A move shorter than the whole ramp never
+	// reaches the requested speed, so it peaks lower and runs straight back down.
+	ramp := speed * speed / accel
 	if ramp >= distance {
 		peak := math.Sqrt(distance * accel)
 		rampTime := peak / accel
